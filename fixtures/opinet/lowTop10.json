@@ -1,0 +1,16 @@
+{
+  "RESULT": {
+    "OIL": [
+      { "UNI_ID": "A0011", "OS_NM": "알뜰주유소 개포", "PRICE": 1728, "POLL_DIV_CO": "알뜰" },
+      { "UNI_ID": "A0006", "OS_NM": "알뜰주유소 방배", "PRICE": 1735, "POLL_DIV_CO": "알뜰" },
+      { "UNI_ID": "A0001", "OS_NM": "알뜰주유소 서초", "PRICE": 1742, "POLL_DIV_CO": "알뜰" },
+      { "UNI_ID": "A0009", "OS_NM": "S-OIL 삼성점", "PRICE": 1755, "POLL_DIV_CO": "S-OIL" },
+      { "UNI_ID": "A0005", "OS_NM": "현대오일뱅크 양재점", "PRICE": 1760, "POLL_DIV_CO": "현대오일뱅크" },
+      { "UNI_ID": "A0002", "OS_NM": "에쓰오일 반포점", "PRICE": 1775, "POLL_DIV_CO": "S-OIL" },
+      { "UNI_ID": "A0008", "OS_NM": "GS칼텍스 논현점", "PRICE": 1788, "POLL_DIV_CO": "GS" },
+      { "UNI_ID": "A0003", "OS_NM": "SK에너지 강남점", "PRICE": 1798, "POLL_DIV_CO": "SK" },
+      { "UNI_ID": "A0007", "OS_NM": "SK에너지 서초점", "PRICE": 1810, "POLL_DIV_CO": "SK" },
+      { "UNI_ID": "A0010", "OS_NM": "현대오일뱅크 대치점", "PRICE": 1820, "POLL_DIV_CO": "현대오일뱅크" }
+    ]
+  }
+}

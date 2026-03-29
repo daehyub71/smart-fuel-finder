@@ -1,0 +1,48 @@
+{
+  "description": "잠실역 반경 10km 시나리오",
+  "center": { "lat": 37.5133, "lng": 127.1001 },
+  "radiusKm": 10,
+  "settings": {
+    "fuelAmount": 30,
+    "searchRadius": 10,
+    "mileage": 12.0,
+    "timeValue": 10000,
+    "avgSpeed": 25
+  },
+  "stations": [
+    {
+      "id": "B0001", "name": "알뜰주유소 송파", "brand": "알뜰",
+      "address": "서울 송파구 송파대로 100",
+      "lat": 37.5050, "lng": 127.1120, "price": 1720,
+      "isSelf": true, "hasCarWash": false, "hasStore": false,
+      "cardDiscounts": [], "updatedAt": "2026-03-29T09:00:00"
+    },
+    {
+      "id": "B0002", "name": "SK에너지 잠실점", "brand": "SK",
+      "address": "서울 송파구 잠실로 50",
+      "lat": 37.5140, "lng": 127.0950, "price": 1810,
+      "isSelf": false, "hasCarWash": true, "hasStore": true,
+      "cardDiscounts": ["SK카드 L당 50원"], "updatedAt": "2026-03-29T09:00:00"
+    },
+    {
+      "id": "B0003", "name": "GS칼텍스 천호점", "brand": "GS",
+      "address": "서울 강동구 천호대로 200",
+      "lat": 37.5380, "lng": 127.1270, "price": 1745,
+      "isSelf": true, "hasCarWash": true, "hasStore": true,
+      "cardDiscounts": [], "updatedAt": "2026-03-29T09:00:00"
+    },
+    {
+      "id": "B0004", "name": "현대오일뱅크 문정점", "brand": "현대오일뱅크",
+      "address": "서울 송파구 문정로 80",
+      "lat": 37.4860, "lng": 127.1210, "price": 1768,
+      "isSelf": true, "hasCarWash": false, "hasStore": false,
+      "cardDiscounts": ["현대카드 L당 40원"], "updatedAt": "2026-03-29T09:00:00"
+    }
+  ],
+  "routes": {
+    "B0001": { "distance": 2.5, "duration": 12 },
+    "B0002": { "distance": 0.6, "duration": 4 },
+    "B0003": { "distance": 4.5, "duration": 22 },
+    "B0004": { "distance": 3.8, "duration": 18 }
+  }
+}

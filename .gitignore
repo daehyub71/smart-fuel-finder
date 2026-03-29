@@ -1,0 +1,24 @@
+node_modules/
+.expo/
+dist/
+*.tsbuildinfo
+
+# 환경변수 (API 키 보호)
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# 백업
+*.bak
+app.json.bak
+# docs 내 마크다운은 제외하되, README는 포함
+docs/**/*.md
+!README.md
+!README_KO.md

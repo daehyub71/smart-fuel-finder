@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>실질 최저가 주유소 찾기 - Precision Navigator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#f0f4f8",
+              "inverse-primary": "#b0c9e8",
+              "primary": "#00152a",
+              "on-surface-variant": "#43474d",
+              "primary-container": "#102a43",
+              "on-secondary": "#ffffff",
+              "secondary-container": "#c7dffd",
+              "on-secondary-container": "#4c637d",
+              "secondary": "#4a607a",
+              "primary-fixed-dim": "#b0c9e8",
+              "on-background": "#171c1f",
+              "surface": "#f6fafe",
+              "tertiary-container": "#002f28",
+              "surface-container-highest": "#dfe3e7",
+              "outline-variant": "#c3c6ce",
+              "surface-variant": "#dfe3e7",
+              "error": "#ba1a1a",
+              "tertiary": "#001814",
+              "tertiary-fixed": "#a0f2e1",
+              "inverse-surface": "#2c3134",
+              "surface-dim": "#d6dade",
+              "on-secondary-fixed": "#021d33",
+              "surface-tint": "#49607c",
+              "on-error": "#ffffff",
+              "on-primary-fixed-variant": "#314863",
+              "on-secondary-fixed-variant": "#324861",
+              "tertiary-fixed-dim": "#84d5c5",
+              "inverse-on-surface": "#edf1f5",
+              "on-primary-fixed": "#011d35",
+              "on-tertiary-container": "#4c9d8f",
+              "on-error-container": "#93000a",
+              "on-surface": "#171c1f",
+              "on-primary-container": "#7a92b0",
+              "surface-bright": "#f6fafe",
+              "on-tertiary-fixed": "#00201b",
+              "on-primary": "#ffffff",
+              "outline": "#74777e",
+              "secondary-fixed": "#d0e4ff",
+              "surface-container": "#eaeef2",
+              "on-tertiary-fixed-variant": "#005046",
+              "secondary-fixed-dim": "#b1c9e6",
+              "surface-container-high": "#e4e9ed",
+              "primary-fixed": "#d1e4ff",
+              "surface-container-lowest": "#ffffff",
+              "error-container": "#ffdad6",
+              "background": "#f6fafe"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .glass-nav { backdrop-filter: blur(20px); background-color: rgba(246, 250, 254, 0.8); }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #00152a;
+            cursor: pointer;
+            margin-top: -9px;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            background: #dfe3e7;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full bg-[#f6fafe] dark:bg-[#00152a] flex justify-between items-center px-6 py-4 transition-colors">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-bold tracking-tight text-[#00152a] dark:text-[#f6fafe]">실질 최저가 주유소 찾기</span>
+<span class="hidden md:block text-[#43474d] text-sm tracking-wide font-medium">연료비 + 시간 비용까지 포함한 진짜 총비용으로 비교합니다</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-[#f0f4f8] rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-[#00152a] dark:text-[#f6fafe]">help_outline</span>
+</button>
+<button class="p-2 hover:bg-[#f0f4f8] rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-[#00152a] dark:text-[#f6fafe]">settings</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-80 bg-[#ffffff] dark:bg-[#001c38] flex-col p-4 space-y-4 pt-24 shadow-xl z-40 transition-transform">
+<div class="px-2 mb-6">
+<h2 class="text-lg font-black text-[#00152a] dark:text-white">Precision Navigator</h2>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest font-bold">최적의 주유 경로 탐색</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active State: Search Records (Current context of exploring prices) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-[#00152a] text-white dark:bg-[#f0f4f8] dark:text-[#00152a] rounded-xl mx-2 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="text-sm font-semibold">차량 및 주유 설정</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl mx-2 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-sm font-semibold">시간 비용 설정</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl mx-2 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">sort</span>
+<span class="text-sm font-semibold">정렬 기준</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl mx-2 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-sm font-semibold">검색 기록</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 space-y-2">
+<button class="w-full py-3 bg-primary text-white rounded-full font-bold hover:opacity-90 transition-all">설정 저장</button>
+<div class="flex flex-col gap-1 px-4 text-slate-500">
+<a class="flex items-center gap-2 text-xs hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">support_agent</span> 고객센터
+                </a>
+<a class="flex items-center gap-2 text-xs hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">logout</span> 로그아웃
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-80 px-6 pb-24 max-w-7xl mx-auto pt-20"><section class="relative w-full h-64 md:h-80 mb-8 rounded-2xl overflow-hidden shadow-2xl group">
+<img alt="Futuristic Gas Station Hero Banner" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFxBkreG01FQwUA562wBWKAK3nWWLrnuPlybjScF3edW7kIh-pf2QYMjR4TAGNFjaQ1lSMxeaONZ84Gl-t65Yb-NTI60sgV1oaVBcJ3nFaWeqiiQm_plkSw2BCqvfSfM2Y3eHsqx6XsT7U-JQLl_xuBEKAMjiQsBSOmiKSY4LCJ7Lm7RcqIWdhM2EfkXcRlsZneeANAtrwkMtjVA7u3yc6tzvPc81liECzimHnvOy6PHjdkF-mCc1st6bkQAtPpFFsaohYwfdFZfI"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/40 to-transparent flex flex-col justify-center px-8 md:px-12">
+<div class="max-w-md">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-black uppercase tracking-widest rounded-full mb-4">
+        Smart Navigation
+      </span>
+<h1 class="text-3xl md:text-4xl font-black text-white mb-3 font-headline leading-tight">
+        가장 합리적인 <br/>주유를 위한 선택
+      </h1>
+<p class="text-white/80 text-sm md:text-base font-medium max-w-sm">
+        단순한 가격 비교를 넘어, 이동 시간과 추가 연료비까지 고려한 진짜 최저가를 찾아드립니다.
+      </p>
+</div>
+</div>
+<div class="absolute bottom-4 right-8 flex items-center gap-2 text-white/50">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Opinet Verified Data</span>
+</div>
+</section>
+<!-- Alert Banner -->
+<div class="mb-8 p-4 bg-secondary-container rounded-xl flex items-center gap-3 text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<p class="font-medium text-sm">💡 순위가 바뀌었습니다! 단가 최저보다 실질 최저 주유소가 더 저렴합니다.</p>
+</div>
+<!-- Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Controls (Simulating Sidebar content for mobile/better grid layout) -->
+<div class="lg:col-span-4 space-y-8">
+<section class="bg-surface-container-low p-6 rounded-xl space-y-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">directions_car</span>
+<h3 class="font-bold text-primary">차량 &amp; 주유 설정</h3>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">
+<span>연비 (km/L)</span>
+<span class="text-primary">12.5</span>
+</div>
+<input class="w-full appearance-none bg-transparent" type="range"/>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">
+<span>주유량 (L)</span>
+<span class="text-primary">40</span>
+</div>
+<input class="w-full appearance-none bg-transparent" type="range"/>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-low p-6 rounded-xl space-y-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<h3 class="font-bold text-primary">시간 비용 설정</h3>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">내 시간 가치 (원/시간)</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md px-4 py-3 text-lg font-bold text-primary focus:ring-2 focus:ring-primary" type="text" value="15,000"/>
+<p class="mt-2 text-[10px] text-on-surface-variant leading-relaxed">최저시급(9,860원) 혹은 본인의 평균 시급을 입력하세요.</p>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">
+<span>평균 이동 속도 (km/h)</span>
+<span class="text-primary">30</span>
+</div>
+<input class="w-full appearance-none bg-transparent" type="range"/>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Results -->
+<div class="lg:col-span-8">
+<!-- Sorting Toggles -->
+<div class="flex gap-2 mb-6">
+<button class="px-6 py-2 rounded-full bg-primary text-white font-bold text-sm shadow-lg shadow-primary/20">실질비용순 (기본)</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-bold text-sm hover:bg-surface-container-highest transition-colors">가격순</button>
+</div>
+<!-- Station Cards List -->
+<div class="space-y-4">
+<!-- Rank 1: Winner Card -->
+<div class="relative bg-surface-container-lowest p-6 rounded-xl overflow-hidden group shadow-sm border-l-4 border-tertiary-fixed-dim">
+<div class="absolute top-0 right-0 px-4 py-1 bg-gradient-to-r from-secondary to-secondary-container text-white text-[10px] font-black uppercase tracking-widest rounded-bl-xl">
+                            Best Value
+                        </div>
+<div class="flex flex-col md:flex-row justify-between gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<h4 class="text-xl font-bold text-primary">알뜰주유소 서초</h4>
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] px-2 py-0.5 rounded font-bold uppercase">Eco-friendly</span>
+</div>
+<div class="flex gap-4 text-xs text-on-surface-variant mb-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">near_me</span> 3.8km</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">payments</span> 1,742원/L</span>
+</div>
+<div class="grid grid-cols-3 gap-2 py-3 bg-surface-container-low rounded-lg px-4">
+<div class="text-center">
+<div class="text-[9px] uppercase tracking-tighter text-slate-500">순수 연료비</div>
+<div class="text-sm font-bold">69,680원</div>
+</div>
+<div class="text-center">
+<div class="text-[9px] uppercase tracking-tighter text-slate-500">추가 연료비</div>
+<div class="text-sm font-bold text-error">+552원</div>
+</div>
+<div class="text-center">
+<div class="text-[9px] uppercase tracking-tighter text-slate-500">시간 비용</div>
+<div class="text-sm font-bold text-error">+4,400원</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Real Total Cost</div>
+<div class="text-3xl font-black text-primary font-headline">74,632원</div>
+<div class="text-[10px] text-on-surface-variant mt-1">이동 18분 소요 예상</div>
+</div>
+</div>
+</div>
+<!-- Rank 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:translate-y-[-2px] transition-transform">
+<div class="flex flex-col md:flex-row justify-between gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<h4 class="text-xl font-bold text-primary">에쓰오일 반포점</h4>
+</div>
+<div class="flex gap-4 text-xs text-on-surface-variant mb-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">near_me</span> 2.1km</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">payments</span> 1,775원/L</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Real Total Cost</div>
+<div class="text-2xl font-bold text-primary font-headline">74,861원</div>
+<div class="text-[10px] text-on-surface-variant mt-1">이동 14분 소요 예상</div>
+</div>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:translate-y-[-2px] transition-transform">
+<div class="flex flex-col md:flex-row justify-between gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<h4 class="text-xl font-bold text-primary">SK에너지 강남점</h4>
+</div>
+<div class="flex gap-4 text-xs text-on-surface-variant mb-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">near_me</span> 1.3km</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">payments</span> 1,798원/L</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Real Total Cost</div>
+<div class="text-2xl font-bold text-primary font-headline">75,265원</div>
+<div class="text-[10px] text-on-surface-variant mt-1">이동 13분 소요 예상</div>
+</div>
+</div>
+</div>
+<!-- Rank 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm opacity-80">
+<div class="flex flex-col md:flex-row justify-between gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<h4 class="text-xl font-bold text-primary">GS칼텍스 역삼점</h4>
+<span class="text-[10px] text-error font-bold tracking-tight">단가 최저</span>
+</div>
+<div class="flex gap-4 text-xs text-on-surface-variant mb-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">near_me</span> 0.4km</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">payments</span> 1,832원/L</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Real Total Cost</div>
+<div class="text-2xl font-bold text-primary font-headline">76,041원</div>
+<div class="text-[10px] text-on-surface-variant mt-1">이동 11분 소요 예상</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Map View Background Simulator -->
+<div class="fixed inset-0 -z-10 opacity-5 grayscale pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="Simplified gray city map background for layout depth" data-location="Seoul" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpj_Lv9uXIjNk3q48_vsl1wZjJmOGIQVdOV9gaaqVmASvjT3KWPOKfovWwhXDuZcbcINzSTGJTSnZm--2O7eJA2uPz5pRleAOW6mMRtlB82M5eN7FfmMbnIzFvkMsz3Qr1z5h93WlvthsJZtOOH1WWzmHwnBFvCwIlLEge2oKKafWkVKqxYlK2n56pnyFv1W6rxD8YM0Oc5qKXd5B-iK-Z43fwDH-SN62_mvsRdBbbA5ZrFU4p7glWRqiLahq4K42CHGj7eJzNTQ0"/>
+</div>
+<!-- Footer -->
+<footer class="bg-[#f6fafe] dark:bg-[#00152a] py-8 border-t border-[#f0f4f8] dark:border-[#001c38] transition-colors">
+<div class="max-w-7xl mx-auto px-6 flex flex-col items-center gap-6">
+<div class="bg-surface-container-high p-4 rounded-xl max-w-2xl w-full text-center">
+<p class="text-[10px] uppercase tracking-widest font-black text-primary mb-2">Calculation Formula</p>
+<code class="text-xs md:text-sm font-medium text-on-surface-variant">
+                    실질 총비용 = 단가 × (주유량 + 거리÷연비) + (거리÷속도 + 대기시간) × 시간가치
+                </code>
+</div>
+<div class="flex gap-6">
+<a class="text-slate-500 text-xs hover:text-primary transition-colors" href="#">계산 로직 안내</a>
+<a class="text-slate-500 text-xs hover:text-primary transition-colors" href="#">데이터 출처</a>
+<a class="text-slate-500 text-xs hover:text-primary transition-colors" href="#">이용 약관</a>
+</div>
+<p class="text-slate-500 text-[10px] tracking-wide text-center">
+                © 2024 실질 최저가 주유소 찾기. 모든 계산은 입력된 설정값을 기준으로 합니다. <br/>
+                본 서비스는 Opinet API 실시간 유가 데이터를 활용합니다.
+            </p>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full glass-nav flex justify-around items-center py-4 px-6 z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+<span class="text-[10px] font-bold">주유설정</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-[10px] font-bold">시간비용</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">local_gas_station</span>
+<span class="text-[10px] font-bold">주유소</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">프로필</span>
+</button>
+</div>
+</body></html>

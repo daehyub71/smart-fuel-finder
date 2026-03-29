@@ -1,0 +1,17 @@
+{
+  "trans_id": "mock-kakao-001",
+  "routes": {
+    "A0001": { "distance": 3900, "duration": 1100, "distanceKm": 3.9, "durationMin": 18 },
+    "A0002": { "distance": 2200, "duration": 860, "distanceKm": 2.2, "durationMin": 14 },
+    "A0003": { "distance": 1400, "duration": 500, "distanceKm": 1.4, "durationMin": 8 },
+    "A0004": { "distance": 450, "duration": 200, "distanceKm": 0.45, "durationMin": 3 },
+    "A0005": { "distance": 4300, "duration": 1250, "distanceKm": 4.3, "durationMin": 21 },
+    "A0006": { "distance": 4900, "duration": 1480, "distanceKm": 4.9, "durationMin": 25 },
+    "A0007": { "distance": 2600, "duration": 920, "distanceKm": 2.6, "durationMin": 15 },
+    "A0008": { "distance": 1900, "duration": 620, "distanceKm": 1.9, "durationMin": 10 },
+    "A0009": { "distance": 3300, "duration": 980, "distanceKm": 3.3, "durationMin": 16 },
+    "A0010": { "distance": 3600, "duration": 1050, "distanceKm": 3.6, "durationMin": 18 },
+    "A0011": { "distance": 5000, "duration": 1520, "distanceKm": 5.0, "durationMin": 25 },
+    "A0012": { "distance": 3000, "duration": 800, "distanceKm": 3.0, "durationMin": 13 }
+  }
+}
